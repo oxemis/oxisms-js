@@ -1,0 +1,16 @@
+{
+  // Build de la lib vers dist/ (ESM + .d.ts). Sans les types de Node : le code de la lib ne doit
+  // utiliser que les API Web standard (fetch, Headers, URL, TextEncoder, btoa...).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "declarationMap": false,
+    "sourceMap": false,
+    "removeComments": false
+  },
+  "include": ["src/**/*.ts"]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@oxemis/oxisms",
+  "version": "1.0.0",
+  "description": "Official TypeScript/JavaScript client for the OxiSMS API (send SMS, track deliveries, manage senders and exclusion lists). Node.js, Deno, Bun and edge functions, no dependency.",
+  "keywords": ["sms", "oxisms", "oxemis", "api", "text message", "deno", "bun", "edge"],
+  "homepage": "https://github.com/oxemis/oxisms-js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxemis/oxisms-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oxemis/oxisms-js/issues"
+  },
+  "license": "MIT",
+  "author": "Oxemis <support@oxemis.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^7.0.2"
+  }
+}
